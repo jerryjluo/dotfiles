@@ -2,6 +2,9 @@ local wezterm = require 'wezterm'
 local act = wezterm.action
 local config = wezterm.config_builder()
 
+local prev_workspace = nil
+local current_workspace = nil
+
 config.default_prog = { '/opt/homebrew/bin/fish' }
 
 config.color_scheme = 'Catppuccin Mocha'
@@ -62,11 +65,12 @@ config.keys = {
         mods = 'LEADER',
         action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' },
     },
-    -- Navigate panes using Leader + hjkl (Vim style)
-    { key = 'h',     mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Left' },
-    { key = 'l',     mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Right' },
-    { key = 'k',     mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Up' },
-    { key = 'j',     mods = 'LEADER', action = wezterm.action.ActivatePaneDirection 'Down' },
+    -- Navigate to the last used workspace
+    { key = 'l',     mods = 'LEADER', action = wezterm.action_callback(function(window, pane)
+        if prev_workspace then
+            window:perform_action(act.SwitchToWorkspace { name = prev_workspace }, pane)
+        end
+    end) },
 
     -- Leader + s to show a searchable list of all Workspaces
     {
@@ -197,6 +201,12 @@ end)
 wezterm.on('update-status', function(window, pane)
     -- Get the current workspace name
     local stat = window:active_workspace()
+
+    -- Track workspace changes for leader+l toggle
+    if stat ~= current_workspace then
+        prev_workspace = current_workspace
+        current_workspace = stat
+    end
 
     -- Set a default color (e.g., blue)
     -- local workspace_color = '#3c1361' -- Dark Purple background
