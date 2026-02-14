@@ -5,7 +5,7 @@ local config = wezterm.config_builder()
 config.default_prog = { '/opt/homebrew/bin/fish' }
 
 config.color_scheme = 'Catppuccin Mocha'
-config.font_size = 18
+config.font_size = 20
 config.command_palette_font_size = 22
 config.command_palette_rows = 10
 config.window_decorations = "RESIZE"
@@ -187,8 +187,8 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
     local mux_pane_id = pane.user_vars.WEZTERM_PANE or tostring(pane.pane_id)
     local title = string.format(' %d:%s %s ', tab.tab_index + 1, mux_pane_id, pane.title)
 
-    if tab.tab_index < #tabs - 1 then
-        title = title .. '│'
+    if tab.tab_index < #tabs and tab.tab_index > 0 then
+        title = '│' .. title
     end
 
     return title
