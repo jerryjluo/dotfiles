@@ -1,0 +1,42 @@
+[alias]
+    br = "branch"
+    co = "checkout"
+    d = "diff"
+    st = "status"
+    lg = "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+    fza = "!git ls-files -m -o --exclude-standard | fzf -m --print0 | xargs -0 git add"
+    fzre = "!git diff --name-only --staged | fzf -m | xargs git restore --staged"
+    fzco = "!git for-each-ref --format='%(refname:short)' refs/heads/ | fzf | xargs git checkout"
+
+[core]
+    editor = nvim
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+    line-numbers = true
+    hyperlinks = true
+
+[merge]
+    conflictstyle = diff3
+
+[diff]
+    colorMoved = default
+
+[gpg]
+    format = ssh
+
+[commit]
+	gpgSign = false
+
+# User specific configurations
+[include]
+    path = ~/.gitconfig.local
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process

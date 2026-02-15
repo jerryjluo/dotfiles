@@ -135,7 +135,7 @@ config.keys = {
         action = act.QuickSelectArgs {
             label = 'open url',       -- Label that appears in the quick select prompt
             patterns = {
-                'https?://\\S+',      -- https://www.google.com
+                'https?://(?:[^\\s()]|\\([^\\s()]*\\))+',  -- URLs, handles balanced parens
                 'localhost:\\d+\\S*', -- localhost:3000
                 '(?:~?/|\\.{1,2}/|[\\w][\\w.-]*/)[^\\s]*\\.(?:md|py|pyi|ts|tsx|js|jsx|json|yml|yaml|toml|txt|sh|lua|sql|html|css|xml|rs|kt|swift|c|cpp|h|hpp|java|proto|conf)', -- text files (absolute, ~/, ./, ../, or relative like app/foo.py)
             },
