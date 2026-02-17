@@ -5,6 +5,8 @@ if status is-interactive
     abbr -a -- up cd ..
     abbr -a -- hd hexdump -C
 
+    alias tailscale '/Applications/Tailscale.app/Contents/MacOS/Tailscale'
+
     set -gx PATH /opt/homebrew/bin $PATH
     set -gx PATH /opt/homebrew/sbin $PATH
     set -gx PATH /Users/jerryluo/go/bin $PATH

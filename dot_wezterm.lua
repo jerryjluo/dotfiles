@@ -53,6 +53,11 @@ config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
 config.keys = {
     { key = "Enter", mods = "SHIFT",  action = wezterm.action { SendString = "\x1b\r" } },
 
+    -- Cmd+LeftArrow -> Ctrl+O (navigate back)
+    { key = 'LeftArrow', mods = 'CMD', action = act.SendKey { key = 'o', mods = 'CTRL' } },
+    -- Cmd+RightArrow -> Ctrl+I (navigate forward)
+    { key = 'RightArrow', mods = 'CMD', action = act.SendKey { key = 'i', mods = 'CTRL' } },
+
     -- Split Horizontally (Right) using Leader + |
     {
         key = '|',
@@ -65,6 +70,10 @@ config.keys = {
         mods = 'LEADER',
         action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' },
     },
+    -- Cycle to next workspace
+    { key = 'n', mods = 'LEADER', action = act.SwitchWorkspaceRelative(1) },
+    -- Cycle to previous workspace
+    { key = 'p', mods = 'LEADER', action = act.SwitchWorkspaceRelative(-1) },
     -- Navigate to the last used workspace
     { key = 'l',     mods = 'LEADER', action = wezterm.action_callback(function(window, pane)
         if prev_workspace then
